@@ -1,0 +1,65 @@
+import {
+  IconBrandReact,
+  IconBrandNextjs,
+  IconBrandTypescript,
+  IconBrandJavascript,
+  IconBrandRedux,
+  IconBrandTailwind,
+  IconBrandBootstrap,
+  IconBrandMongodb,
+  IconBrandGit,
+  IconBrandGithub,
+  IconBrandVue,
+  IconBrandVercel,
+  IconLayoutGrid,
+  IconPalette,
+  IconTopologyStar3,
+  IconApi,
+  IconApiApp,
+  IconTools,
+  IconUsers,
+  IconPuzzle,
+  IconPlugConnected,
+  IconBug,
+  IconCode,
+  IconDeviceDesktop,
+  IconActivity,
+  IconCircle,
+  type Icon as TablerIcon,
+  type IconProps,
+} from "@tabler/icons-react";
+import type { ComponentType } from "react";
+
+const ICONS: Record<string, ComponentType<IconProps>> = {
+  "brand-react": IconBrandReact,
+  "brand-nextjs": IconBrandNextjs,
+  "brand-typescript": IconBrandTypescript,
+  "brand-javascript": IconBrandJavascript,
+  "brand-redux": IconBrandRedux,
+  "brand-tailwind": IconBrandTailwind,
+  "brand-bootstrap": IconBrandBootstrap,
+  "brand-mongodb": IconBrandMongodb,
+  "brand-git": IconBrandGit,
+  "brand-github": IconBrandGithub,
+  "brand-vue": IconBrandVue,
+  "brand-vercel": IconBrandVercel,
+  "layout-grid": IconLayoutGrid,
+  palette: IconPalette,
+  "topology-star-3": IconTopologyStar3,
+  api: IconApi,
+  "api-app": IconApiApp,
+  tools: IconTools,
+  users: IconUsers,
+  puzzle: IconPuzzle,
+  "plug-connected": IconPlugConnected,
+  bug: IconBug,
+  code: IconCode,
+  "device-desktop": IconDeviceDesktop,
+  activity: IconActivity,
+};
+
+export function getIcon(name: string): ComponentType<IconProps> {
+  return ICONS[name] ?? IconCircle;
+}
+
+export type { TablerIcon };
