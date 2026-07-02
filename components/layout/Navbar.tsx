@@ -50,7 +50,9 @@ export default function Navbar() {
         <nav
           className={cn(
             "flex w-full items-center justify-between rounded-2xl px-4 py-3 transition-all duration-300 sm:px-5",
-            scrolled ? "glass shadow-[0_8px_40px_-12px_rgba(0,0,0,0.6)]" : "bg-transparent"
+            scrolled
+              ? "border border-border bg-surface/95 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+              : "glass"
           )}
         >
           <Link

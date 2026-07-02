@@ -177,6 +177,7 @@ export const PROJECTS: ProjectItem[] = [
       "Reduced manual HR tracking overhead and gave employees a single source of truth for attendance, leave, and productivity.",
     tech: ["Next.js", "Redux", "REST APIs", "TanStack Query", "React Query"],
     gradient: ["#6366f1", "#22d3ee"],
+    link: "https://jojoos.com/",
   },
   {
     title: "HelpDesk Portal — Asset Management System",
@@ -194,23 +195,25 @@ export const PROJECTS: ProjectItem[] = [
       "Streamlined asset tracking and support requests, improving IT response times and accountability.",
     tech: ["React.js", "RTK Query", "MongoDB", "REST APIs"],
     gradient: ["#8b5cf6", "#ec4899"],
+    link: "https://helpdesk.compilex.it.com/",
   },
   {
-    title: "Wala88 — Live Streaming Platform",
+    title: "Washnow247",
     description:
-      "Developed and integrated APIs for live event streaming with real-time updates and upcoming schedule visibility.",
+      " A single-page marketing site for a WhatsApp-based laundry pickup/delivery service in Dubai.",
     features: [
-      "Real-time stream status updates",
-      "Upcoming schedule visibility",
-      "Live event API integration",
+      "WhatsApp-first booking",
+      "Service catalog (Wash & Fold, Dry Clean, Iron, etc.)",
+      "Flat-rate pricing (70 AED/bag)",
       "Responsive cross-device viewing experience",
     ],
     challenge:
-      "Keeping the UI in sync with fast-changing live event data without excessive re-renders or stale state.",
+      "Building a WhatsApp-driven conversion funnel instead of a cart/checkout",
     outcome:
-      "Delivered a smooth, real-time viewing experience that kept users informed of live and upcoming events.",
-    tech: ["React.js", "REST APIs", "JavaScript", "CSS3"],
+      " A fast, trust-focused landing page turning visitors into WhatsApp leads via clear pricing and speed/hygiene messaging.",
+    tech: ["Next.js", "REST APIs", "JavaScript", "Tailwind CSS"],
     gradient: ["#22d3ee", "#6366f1"],
+    link: "https://washnow247.vercel.app/",
   },
 ];
 

@@ -9,6 +9,8 @@ import {
   IconBrandLinkedin,
   IconSend,
   IconCircleCheck,
+  IconAlertCircle,
+  IconLoader2,
 } from "@tabler/icons-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -36,7 +38,8 @@ const initialForm: FormState = { name: "", email: "", subject: "", message: "" }
 export default function Contact() {
   const [form, setForm] = useState<FormState>(initialForm);
   const [errors, setErrors] = useState<Partial<FormState>>({});
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [serverError, setServerError] = useState<string | null>(null);
 
   function validate(): boolean {
     const next: Partial<FormState> = {};
@@ -47,19 +50,32 @@ export default function Contact() {
     return Object.keys(next).length === 0;
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!validate()) return;
 
-    const subject = encodeURIComponent(form.subject || `Portfolio inquiry from ${form.name}`);
-    const body = encodeURIComponent(
-      `${form.message}\n\n— ${form.name} (${form.email})`
-    );
-    window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+    setStatus("sending");
+    setServerError(null);
 
-    setSent(true);
-    setForm(initialForm);
-    setTimeout(() => setSent(false), 4000);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data?.error || "Something went wrong. Please try again.");
+      }
+
+      setStatus("sent");
+      setForm(initialForm);
+      setTimeout(() => setStatus("idle"), 4000);
+    } catch (err) {
+      setServerError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      setStatus("error");
+    }
   }
 
   return (
@@ -154,19 +170,42 @@ export default function Contact() {
                   {errors.message && <p className="mt-1 text-xs text-accent-3">{errors.message}</p>}
                 </div>
 
-                <MagneticButton as="button" className="mt-2 w-full sm:w-fit">
-                  <IconSend size={17} /> Send Message
+                <MagneticButton
+                  as="button"
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="mt-2 w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit"
+                >
+                  {status === "sending" ? (
+                    <>
+                      <IconLoader2 size={17} className="animate-spin" /> Sending...
+                    </>
+                  ) : (
+                    <>
+                      <IconSend size={17} /> Send Message
+                    </>
+                  )}
                 </MagneticButton>
 
                 <AnimatePresence>
-                  {sent && (
+                  {status === "sent" && (
                     <motion.p
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
                       className="flex items-center gap-2 text-sm text-accent-2"
                     >
-                      <IconCircleCheck size={16} /> Your email client should now be open — thanks for reaching out!
+                      <IconCircleCheck size={16} /> Message sent — thanks for reaching out! I&apos;ll get back to you soon.
+                    </motion.p>
+                  )}
+                  {status === "error" && (
+                    <motion.p
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="flex items-center gap-2 text-sm text-accent-3"
+                    >
+                      <IconAlertCircle size={16} /> {serverError}
                     </motion.p>
                   )}
                 </AnimatePresence>

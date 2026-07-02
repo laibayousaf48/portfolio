@@ -39,6 +39,7 @@ export interface ProjectItem {
   outcome: string;
   tech: string[];
   gradient: [string, string];
+  link?: string;
 }
 
 export interface EducationItem {
