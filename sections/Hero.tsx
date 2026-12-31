@@ -85,7 +85,7 @@ export default function Hero() {
 
           <motion.div variants={item} className="mt-14 grid w-full grid-cols-3 gap-4 sm:gap-8">
             {[
-              { value: "1+", label: "Years Experience" },
+              { value: "2.5+", label: "Years Experience" },
               { value: "3+", label: "Projects Delivered" },
               { value: "4", label: "Companies Collaborated" },
             ].map((stat) => (
